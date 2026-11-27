@@ -1,0 +1,124 @@
+---
+import SectionHeader from './SectionHeader.astro';
+import type { Locale } from '../i18n';
+import { getTranslations } from '../i18n';
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const t = getTranslations(lang);
+const ed = t.education;
+---
+
+<section id="education" class="section-bg-alt">
+  <div class="container">
+    <SectionHeader index="05" title={ed.title} subtitle={ed.subtitle} />
+
+    <div class="edu-card card" data-animate data-delay="100">
+      <div class="edu-header">
+        <div class="edu-icon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <path d="M12 3L2 9l10 6 10-6-10-6z"/>
+            <path d="M2 9v6l10 6 10-6V9"/>
+            <path d="M2 15l10 6 10-6"/>
+          </svg>
+        </div>
+        <div>
+          <h3 class="edu-degree">{ed.degree}</h3>
+          <p class="edu-university">{ed.university}</p>
+          <span class="edu-period">{ed.period}</span>
+        </div>
+      </div>
+
+      <ul class="edu-highlights">
+        {ed.highlights.map((item, i) => (
+          <li data-animate data-delay={String((i + 1) * 100)}>
+            <span class="highlight-arrow" aria-hidden="true">✦</span>
+            {item}
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .edu-card {
+    padding: 2.5rem;
+    max-width: 780px;
+  }
+
+  .edu-header {
+    display: flex;
+    gap: 1.5rem;
+    align-items: flex-start;
+    margin-bottom: 2rem;
+  }
+
+  .edu-icon {
+    flex-shrink: 0;
+    width: 56px;
+    height: 56px;
+    border-radius: 8px;
+    background: var(--color-bg);
+    border: 1px solid var(--color-border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-accent-light);
+  }
+
+  .edu-degree {
+    font-size: 1.375rem;
+    font-weight: 700;
+    color: var(--color-text-primary);
+    margin: 0 0 0.25rem;
+  }
+
+  .edu-university {
+    font-size: 1rem;
+    color: var(--color-accent-light);
+    margin: 0 0 0.5rem;
+    font-weight: 500;
+  }
+
+  .edu-period {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--color-text-secondary);
+    padding: 0.2rem 0.625rem;
+    background: var(--color-bg);
+    border: 1px solid var(--color-border);
+    border-radius: 6px;
+    display: inline-block;
+  }
+
+  .edu-highlights {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.875rem;
+    border-top: 1px solid var(--color-border);
+    padding-top: 1.5rem;
+  }
+
+  .edu-highlights li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    color: var(--color-text-secondary);
+    font-size: 0.9375rem;
+    line-height: 1.5;
+  }
+
+  .highlight-arrow {
+    color: var(--color-accent-light);
+    flex-shrink: 0;
+    font-size: 0.75rem;
+    margin-top: 0.2em;
+  }
+</style>

@@ -1,0 +1,288 @@
+---
+import type { Locale } from '../i18n';
+import { getTranslations } from '../i18n';
+
+interface Props {
+  lang: Locale;
+  variant?: 'icons' | 'cards';
+}
+
+const { lang, variant = 'icons' } = Astro.props;
+const t = getTranslations(lang);
+const c = t.contact;
+
+const links = [
+  { id: 'email', href: `mailto:${c.email}`, label: c.email_label, description: c.email, external: false },
+  { id: 'linkedin', href: c.linkedin, label: c.linkedin_label, description: c.linkedin_desc, external: true },
+  { id: 'github', href: c.github, label: c.github_label, description: c.github_desc, external: true },
+] as const;
+---
+
+{variant === 'cards' ? (
+  <div class="social-cards">
+    {links.map((link, index) => (
+      <div class="social-card card" data-animate data-delay={String(index * 100)}>
+        <a
+          href={link.href}
+          class="social-card-link"
+          target={link.external ? '_blank' : undefined}
+          rel={link.external ? 'noopener noreferrer' : undefined}
+        >
+          <span class="social-icon" aria-hidden="true">
+            {link.id === 'email' && (
+              <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5">
+                <rect x="2" y="4" width="20" height="16" rx="2"/>
+                <path d="m2 7 10 7 10-7"/>
+              </svg>
+            )}
+            {link.id === 'linkedin' && (
+              <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
+                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
+                <rect x="2" y="9" width="4" height="12"/>
+                <circle cx="4" cy="4" r="2"/>
+              </svg>
+            )}
+            {link.id === 'github' && (
+              <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
+                <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"/>
+              </svg>
+            )}
+          </span>
+          <span class="social-copy">
+            <span class="social-label">{link.label}</span>
+            <span class="social-desc">{link.description}</span>
+          </span>
+        </a>
+
+        {link.id === 'email' && (
+          <button
+            type="button"
+            class="copy-btn"
+            data-copy-value={c.email}
+            data-copy-label={c.copy_email}
+            data-copied-label={c.copied}
+            data-error-label={c.copy_error}
+            aria-label={`${c.copy_email} ${c.email}`}
+          >
+            {c.copy_email}
+          </button>
+        )}
+        {link.id === 'email' && (
+          <span class="visually-hidden" role="status" aria-live="polite"></span>
+        )}
+      </div>
+    ))}
+  </div>
+) : (
+  <div class="social-links">
+    {links.map((link) => (
+      <a
+        href={link.href}
+        aria-label={link.label}
+        class="social-link"
+        target={link.external ? '_blank' : undefined}
+        rel={link.external ? 'noopener noreferrer' : undefined}
+      >
+        <span aria-hidden="true">
+          {link.id === 'email' && (
+            <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5">
+              <rect x="2" y="4" width="20" height="16" rx="2"/>
+              <path d="m2 7 10 7 10-7"/>
+            </svg>
+          )}
+          {link.id === 'linkedin' && (
+            <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
+              <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
+              <rect x="2" y="9" width="4" height="12"/>
+              <circle cx="4" cy="4" r="2"/>
+            </svg>
+          )}
+          {link.id === 'github' && (
+            <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
+              <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"/>
+            </svg>
+          )}
+        </span>
+      </a>
+    ))}
+  </div>
+)}
+
+<script>
+  const copyButtons = document.querySelectorAll<HTMLButtonElement>('[data-copy-value]');
+
+  async function copyText(value: string): Promise<boolean> {
+    if (navigator.clipboard?.writeText) {
+      try {
+        await navigator.clipboard.writeText(value);
+        return true;
+      } catch {
+        // Fall through to the legacy copy path.
+      }
+    }
+
+    const helper = document.createElement('textarea');
+    helper.value = value;
+    helper.setAttribute('readonly', '');
+    helper.style.position = 'fixed';
+    helper.style.opacity = '0';
+    helper.style.pointerEvents = 'none';
+    document.body.appendChild(helper);
+    helper.select();
+
+    let copied = false;
+    try {
+      copied = document.execCommand('copy');
+    } catch {
+      copied = false;
+    }
+
+    helper.remove();
+    return copied;
+  }
+
+  copyButtons.forEach((button) => {
+    let resetTimer: number | undefined;
+
+    button.addEventListener('click', async () => {
+      const copied = await copyText(button.dataset.copyValue ?? '');
+      const label = copied
+        ? button.dataset.copiedLabel ?? 'Copied'
+        : button.dataset.errorLabel ?? 'Copy failed';
+      const status = button.parentElement?.querySelector('[role="status"]');
+
+      if (resetTimer) window.clearTimeout(resetTimer);
+      button.textContent = label;
+      if (status) status.textContent = label;
+
+      resetTimer = window.setTimeout(() => {
+        button.textContent = button.dataset.copyLabel ?? 'Copy';
+        if (status) status.textContent = '';
+      }, 2000);
+    });
+  });
+</script>
+
+<style>
+  .social-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    align-items: start;
+  }
+
+  .social-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.25rem;
+    padding: 1.5rem;
+  }
+
+  .social-card-link {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .social-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 8px;
+    background: var(--color-bg);
+    border: 1px solid var(--color-border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-accent-light);
+    flex-shrink: 0;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+  }
+
+  .social-card-link:hover .social-icon {
+    background: var(--color-surface-hover);
+    border-color: var(--color-accent-light);
+  }
+
+  .social-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    min-width: 0;
+  }
+
+  .social-label {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--color-text-primary);
+  }
+
+  .social-desc {
+    font-size: 0.875rem;
+    color: var(--color-text-secondary);
+    overflow-wrap: anywhere;
+  }
+
+  .copy-btn {
+    border: 1px solid var(--color-border-strong);
+    background: transparent;
+    color: var(--color-text-secondary);
+    border-radius: 6px;
+    padding: 0.4rem 0.85rem;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  }
+
+  .copy-btn:hover {
+    background: var(--color-accent-soft);
+    border-color: var(--color-accent-light);
+    color: var(--color-text-primary);
+  }
+
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .social-links {
+    display: flex;
+    gap: 0.75rem;
+  }
+
+  .social-link {
+    width: 36px;
+    height: 36px;
+    border-radius: 6px;
+    background: transparent;
+    border: 1px solid var(--color-border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-text-secondary);
+    transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+  }
+
+  .social-link:hover {
+    color: var(--color-accent-light);
+    background: var(--color-surface-hover);
+    border-color: var(--color-border-strong);
+  }
+
+  @media (max-width: 900px) {
+    .social-cards {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

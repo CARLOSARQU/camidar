@@ -1,0 +1,163 @@
+---
+import SectionHeader from './SectionHeader.astro';
+import type { Locale } from '../i18n';
+import { getTranslations } from '../i18n';
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const t = getTranslations(lang);
+const e = t.experience;
+---
+
+<section id="experience">
+  <div class="container">
+    <SectionHeader index="02" title={e.title} subtitle={e.subtitle} />
+
+    <div class="timeline">
+      {e.jobs.map((job, i) => (
+        <div class="timeline-item" data-animate data-delay={String((i % 3) * 100)}>
+          <div class="timeline-marker">
+            <div class:list={['marker-dot', { 'marker-dot--current': i === 0 }]}></div>
+          </div>
+          <div class="timeline-content card">
+            <div class="job-header">
+              <div>
+                <h3 class="job-role">{job.role}</h3>
+                <p class="job-company">{job.company}</p>
+              </div>
+              <span class="job-period">{job.period}</span>
+            </div>
+            <ul class="job-bullets">
+              {job.bullets.map(bullet => (
+                <li>{bullet}</li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .timeline {
+    position: relative;
+    padding-left: 2rem;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 8px;
+    bottom: 8px;
+    width: 1px;
+    background: var(--color-border);
+  }
+
+  .timeline-item {
+    position: relative;
+    margin-bottom: 2rem;
+  }
+
+  .timeline-item:last-child {
+    margin-bottom: 0;
+  }
+
+  .timeline-marker {
+    position: absolute;
+    left: -2.5rem;
+    top: 1.25rem;
+    width: 16px;
+    height: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .marker-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--color-border-strong);
+    border: 2px solid var(--color-bg);
+  }
+
+  .marker-dot--current {
+    background: var(--color-accent);
+  }
+
+  .timeline-content {
+    padding: 1.5rem;
+  }
+
+  .job-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+    margin-bottom: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .job-role {
+    font-size: 1.0625rem;
+    font-weight: 700;
+    color: var(--color-text-primary);
+    margin: 0 0 0.25rem;
+  }
+
+  .job-company {
+    font-size: 0.9375rem;
+    color: var(--color-accent-light);
+    margin: 0;
+    font-weight: 500;
+  }
+
+  .job-period {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--color-text-secondary);
+    white-space: nowrap;
+    flex-shrink: 0;
+    padding: 0.25rem 0.625rem;
+    background: var(--color-bg);
+    border-radius: 6px;
+    border: 1px solid var(--color-border);
+  }
+
+  .job-bullets {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .job-bullets li {
+    color: var(--color-text-secondary);
+    font-size: 0.9375rem;
+    line-height: 1.6;
+    padding-left: 1.25rem;
+    position: relative;
+  }
+
+  .job-bullets li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--color-accent-light);
+    font-size: 0.75rem;
+    top: 0.2em;
+  }
+
+  @media (max-width: 600px) {
+    .job-header {
+      flex-direction: column;
+    }
+  }
+</style>

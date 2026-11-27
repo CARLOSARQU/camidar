@@ -1,0 +1,194 @@
+---
+import LanguageToggle from './LanguageToggle.astro';
+import type { Locale } from '../i18n';
+import { getLocalePath, getTranslations } from '../i18n';
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const t = getTranslations(lang);
+const isHome = Astro.url.pathname === getLocalePath(lang, '/');
+const sectionHref = (id: string) => (isHome ? `#${id}` : `${getLocalePath(lang, '/')}#${id}`);
+---
+
+<header id="header">
+  <div class="container header-inner">
+    <a href={lang === 'es' ? '/es/' : '/'} class="logo">
+      CM<span class="logo-dot">.</span>
+    </a>
+
+    <button
+      class="mobile-toggle"
+      id="mobile-toggle"
+      aria-label={t.nav.toggle_menu}
+      aria-expanded="false"
+      aria-controls="nav"
+    >
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    <nav id="nav">
+      <a href={sectionHref('about')} class="nav-link">{t.nav.about}</a>
+      <a href={sectionHref('experience')} class="nav-link">{t.nav.experience}</a>
+      <a href={sectionHref('projects')} class="nav-link">{t.nav.projects}</a>
+      <a href={sectionHref('skills')} class="nav-link">{t.nav.skills}</a>
+      <a href={sectionHref('education')} class="nav-link">{t.nav.education}</a>
+      <a href={sectionHref('contact')} class="nav-link">{t.nav.contact}</a>
+
+      <LanguageToggle lang={lang} />
+    </nav>
+  </div>
+</header>
+
+<script>
+  const header = document.getElementById('header');
+  const toggle = document.getElementById('mobile-toggle');
+  const nav = document.getElementById('nav');
+
+  let scrollTicking = false;
+
+  window.addEventListener('scroll', () => {
+    if (scrollTicking) return;
+    scrollTicking = true;
+    requestAnimationFrame(() => {
+      header?.classList.toggle('scrolled', window.scrollY > 50);
+      scrollTicking = false;
+    });
+  }, { passive: true });
+
+  function setMenu(open: boolean) {
+    nav?.classList.toggle('open', open);
+    toggle?.classList.toggle('active', open);
+    toggle?.setAttribute('aria-expanded', String(open));
+  }
+
+  toggle?.addEventListener('click', () => {
+    setMenu(!nav?.classList.contains('open'));
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && nav?.classList.contains('open')) {
+      setMenu(false);
+      toggle?.focus();
+    }
+  });
+
+  nav?.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', () => setMenu(false));
+  });
+</script>
+
+<style>
+  #header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    padding: 1.25rem 0;
+    border-bottom: 1px solid transparent;
+    transition: background-color 0.3s ease, padding 0.3s ease, border-color 0.3s ease;
+  }
+
+  #header.scrolled {
+    background: rgba(11, 14, 20, 0.96);
+    padding: 0.75rem 0;
+    border-bottom-color: var(--color-border);
+  }
+
+  .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+  }
+
+  .logo {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--color-text-primary);
+    text-decoration: none;
+    letter-spacing: -0.02em;
+    flex-shrink: 0;
+  }
+
+  .logo-dot {
+    color: var(--color-accent-light);
+  }
+
+  nav {
+    display: flex;
+    align-items: center;
+    gap: 1.75rem;
+  }
+
+  .mobile-toggle {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0.25rem;
+  }
+
+  .mobile-toggle span {
+    display: block;
+    width: 24px;
+    height: 2px;
+    background: var(--color-text-primary);
+    border-radius: 2px;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+  }
+
+  .mobile-toggle.active span:nth-child(1) {
+    transform: rotate(45deg) translate(5px, 5px);
+  }
+
+  .mobile-toggle.active span:nth-child(2) {
+    opacity: 0;
+  }
+
+  .mobile-toggle.active span:nth-child(3) {
+    transform: rotate(-45deg) translate(5px, -5px);
+  }
+
+  @media (max-width: 768px) {
+    .mobile-toggle {
+      display: flex;
+    }
+
+    nav {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0;
+      background: var(--color-surface);
+      padding: 1.5rem;
+      border-top: 1px solid var(--color-border);
+    }
+
+    nav.open {
+      display: flex;
+    }
+
+    nav .nav-link {
+      padding: 0.75rem 0;
+      width: 100%;
+      border-bottom: 1px solid var(--color-border);
+      font-size: 1rem;
+    }
+
+    nav :global(.lang-toggle) {
+      margin-top: 1rem;
+    }
+  }
+</style>

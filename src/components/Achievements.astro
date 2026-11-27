@@ -1,0 +1,74 @@
+---
+import SectionHeader from './SectionHeader.astro';
+import type { Locale } from '../i18n';
+import { getTranslations } from '../i18n';
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const t = getTranslations(lang);
+const ach = t.achievements;
+---
+
+<section id="achievements">
+  <div class="container">
+    <SectionHeader index="06" title={ach.title} subtitle={ach.subtitle} />
+
+    <div class="achievements-grid">
+      {ach.items.map((item, i) => (
+        <div
+          class="achievement-card card"
+          data-animate
+          data-delay={String((i % 3) * 100)}
+        >
+          <span class="ach-icon" aria-hidden="true">{item.icon}</span>
+          <h3 class="ach-label">{item.label}</h3>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .achievements-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+  }
+
+  .achievement-card {
+    padding: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .ach-icon {
+    font-size: 1.75rem;
+    flex-shrink: 0;
+    line-height: 1;
+  }
+
+  .ach-label {
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    color: var(--color-text-secondary);
+    font-weight: 500;
+    line-height: 1.5;
+    margin: 0;
+  }
+
+  @media (max-width: 900px) {
+    .achievements-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 500px) {
+    .achievements-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

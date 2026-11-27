@@ -1,0 +1,140 @@
+---
+import '@fontsource-variable/inter';
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import type { Locale } from '../i18n';
+import { getTranslations } from '../i18n';
+
+interface Props {
+  title: string;
+  description: string;
+  lang: Locale;
+}
+
+const { title, description, lang } = Astro.props;
+const t = getTranslations(lang);
+
+const siteUrl = 'https://camidar.com';
+const canonicalUrl = lang === 'es' ? `${siteUrl}/es/` : `${siteUrl}/`;
+const ogLocale = lang === 'es' ? 'es_PE' : 'en_US';
+const ogLocaleAlternate = lang === 'es' ? 'en_US' : 'es_PE';
+const ogImage = `${siteUrl}/og-image.png`;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Person',
+      name: 'Carlos Midwar Arque Mamani',
+      jobTitle: 'Systems Engineer',
+      url: siteUrl,
+      sameAs: [
+        'https://www.linkedin.com/in/carlos-midwar-arque-mamani-996263337/',
+        'https://github.com/CARLOSARQU',
+      ],
+      address: {
+        '@type': 'PostalAddress',
+        addressLocality: 'Arequipa',
+        addressCountry: 'PE',
+      },
+      alumniOf: {
+        '@type': 'CollegeOrUniversity',
+        name: 'Universidad Nacional del Altiplano de Puno (UNAP)',
+      },
+      knowsAbout: [
+        'QA Engineering',
+        'DevOps',
+        'Full Stack Development',
+        'Computer Vision',
+      ],
+    },
+    {
+      '@type': 'WebSite',
+      name: 'Carlos Midwar',
+      url: siteUrl,
+      inLanguage: ['en', 'es'],
+    },
+  ],
+};
+---
+
+<!doctype html>
+<html lang={lang} class="no-js">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <meta name="author" content="Carlos Midwar Arque Mamani" />
+    <title>{title}</title>
+
+    <script is:inline>
+      document.documentElement.classList.remove('no-js');
+      document.documentElement.classList.add('js');
+
+      // Respect a previously chosen language on the two home routes only.
+      try {
+        var stored = localStorage.getItem('lang');
+        var path = location.pathname;
+        var isHome = path === '/' || path === '/es/';
+        if (isHome && (stored === 'en' || stored === 'es') && stored !== document.documentElement.lang) {
+          location.replace((stored === 'es' ? '/es/' : '/') + location.hash);
+        }
+      } catch (e) {}
+    </script>
+
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="alternate" hreflang="en" href="https://camidar.com/" />
+    <link rel="alternate" hreflang="es" href="https://camidar.com/es/" />
+    <link rel="alternate" hreflang="x-default" href="https://camidar.com/" />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="theme-color" content="#0b0e14" />
+
+    <meta property="og:site_name" content="Carlos Midwar" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:locale" content={ogLocale} />
+    <meta property="og:locale:alternate" content={ogLocaleAlternate} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Carlos Midwar — Systems Engineer" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image:alt" content="Carlos Midwar — Systems Engineer" />
+
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </head>
+  <body>
+    <a href="#main" class="skip-link">{t.a11y.skip_to_content}</a>
+    <Header lang={lang} />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <Footer lang={lang} />
+
+    <script>
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.1, rootMargin: '0px 0px -50px 0px' }
+      );
+
+      document.querySelectorAll('[data-animate]').forEach((el) => {
+        observer.observe(el);
+      });
+    </script>
+  </body>
+</html>

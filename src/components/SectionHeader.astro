@@ -1,0 +1,14 @@
+---
+interface Props {
+  index: string;
+  title: string;
+  subtitle: string;
+}
+
+const { index, title, subtitle } = Astro.props;
+---
+
+<div class="section-header" data-animate>
+  <h2 class="section-title"><span class="section-index">{index}</span> — {title}</h2>
+  <p class="section-subtitle">{subtitle}</p>
+</div>

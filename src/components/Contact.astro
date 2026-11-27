@@ -1,0 +1,66 @@
+---
+import SectionHeader from './SectionHeader.astro';
+import SocialLinks from './SocialLinks.astro';
+import type { Locale } from '../i18n';
+import { getTranslations } from '../i18n';
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const t = getTranslations(lang);
+const c = t.contact;
+---
+
+<section id="contact" class="section-bg-alt">
+  <div class="container">
+    <SectionHeader index="07" title={c.title} subtitle={c.subtitle} />
+
+    <SocialLinks lang={lang} variant="cards" />
+
+    <p class="contact-meta" data-animate data-delay="300">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+        <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/>
+        <circle cx="12" cy="9" r="2.5"/>
+      </svg>
+      <span>{c.location}</span>
+      <span class="meta-separator" aria-hidden="true">·</span>
+      <a href={`tel:${c.phone.replace(/\s/g, '')}`}>{c.phone}</a>
+    </p>
+  </div>
+</section>
+
+<style>
+  .contact-meta {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    margin: 2.5rem 0 0;
+    color: var(--color-text-secondary);
+    font-size: 0.9375rem;
+  }
+
+  .contact-meta svg {
+    color: var(--color-accent-light);
+    flex-shrink: 0;
+  }
+
+  .meta-separator {
+    color: var(--color-text-muted);
+  }
+
+  .contact-meta a {
+    color: var(--color-accent-light);
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
+
+  .contact-meta a:hover {
+    color: var(--color-text-primary);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+</style>

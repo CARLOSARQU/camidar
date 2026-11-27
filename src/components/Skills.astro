@@ -1,0 +1,76 @@
+---
+import SectionHeader from './SectionHeader.astro';
+import type { Locale } from '../i18n';
+import { getTranslations } from '../i18n';
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const t = getTranslations(lang);
+const s = t.skills;
+---
+
+<section id="skills">
+  <div class="container">
+    <SectionHeader index="04" title={s.title} subtitle={s.subtitle} />
+
+    <div class="skills-groups">
+      {s.groups.map((group, gi) => (
+        <div class="skill-group" data-animate data-delay={String(gi * 100)}>
+          <h3 class="group-label">{group.label}</h3>
+          <div class="pills">
+            {group.items.map(item => (
+              <span class="skill-pill">{item}</span>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .skills-groups {
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+  }
+
+  .skill-group {
+    display: flex;
+    align-items: flex-start;
+    gap: 2rem;
+  }
+
+  .group-label {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--color-accent-light);
+    margin: 0;
+    flex-shrink: 0;
+    width: 140px;
+    padding-top: 0.4rem;
+  }
+
+  .pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.625rem;
+  }
+
+  @media (max-width: 600px) {
+    .skill-group {
+      flex-direction: column;
+      gap: 0.875rem;
+    }
+
+    .group-label {
+      width: auto;
+    }
+  }
+</style>

@@ -1,0 +1,97 @@
+---
+import SectionHeader from './SectionHeader.astro';
+import type { Locale } from '../i18n';
+import { getTranslations } from '../i18n';
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const t = getTranslations(lang);
+const a = t.about;
+---
+
+<section id="about" class="section-bg-alt">
+  <div class="container">
+    <SectionHeader index="01" title={a.title} subtitle={a.subtitle} />
+
+    <div class="about-grid">
+      <div class="about-text" data-animate data-delay="100">
+        <p>{a.p1}</p>
+        <p>{a.p2}</p>
+      </div>
+
+      <div class="about-highlights">
+        {[
+          { label: a.highlight_1, delay: '100' },
+          { label: a.highlight_2, delay: '200' },
+          { label: a.highlight_3, delay: '300' },
+          { label: a.highlight_4, delay: '400' },
+        ].map(({ label, delay }) => (
+          <div class="highlight-card card" data-animate data-delay={delay}>
+            <div class="highlight-icon" aria-hidden="true">✦</div>
+            <span>{label}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+
+  .about-text p {
+    color: var(--color-text-secondary);
+    line-height: 1.75;
+    font-size: 1.0625rem;
+    margin: 0 0 1.25rem;
+  }
+
+  .about-text p:last-child {
+    margin-bottom: 0;
+  }
+
+  .about-highlights {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+
+  .highlight-card {
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .highlight-icon {
+    color: var(--color-accent-light);
+    font-size: 1.25rem;
+  }
+
+  .highlight-card span {
+    font-weight: 600;
+    font-size: 0.9375rem;
+    color: var(--color-text-primary);
+  }
+
+  @media (max-width: 900px) {
+    .about-grid {
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .about-highlights {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

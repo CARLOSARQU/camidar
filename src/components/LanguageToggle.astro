@@ -1,0 +1,68 @@
+---
+import type { Locale } from '../i18n';
+import { getOppositeLocale, getLocalePath, getTranslations } from '../i18n';
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const t = getTranslations(lang);
+const opposite = getOppositeLocale(lang);
+const href = getLocalePath(opposite);
+---
+
+<a
+  href={href}
+  id="lang-toggle"
+  data-base-href={href}
+  hreflang={opposite}
+  class="lang-toggle"
+  aria-label={t.lang_toggle_aria}
+>
+  {t.lang_toggle}
+</a>
+
+<script>
+  const toggle = document.getElementById('lang-toggle');
+
+  if (toggle) {
+    toggle.addEventListener('click', () => {
+      const baseHref = toggle.dataset.baseHref;
+      const targetLocale = toggle.getAttribute('hreflang');
+
+      if (baseHref) {
+        toggle.setAttribute('href', `${baseHref}${window.location.hash}`);
+      }
+
+      if (targetLocale) {
+        try {
+          localStorage.setItem('lang', targetLocale);
+        } catch {
+          // Storage can be unavailable in private contexts; switching still works.
+        }
+      }
+    });
+  }
+</script>
+
+<style>
+  .lang-toggle {
+    border: 1px solid var(--color-border);
+    color: var(--color-text-secondary);
+    padding: 0.35rem 0.7rem;
+    border-radius: 6px;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-decoration: none;
+    background: var(--color-surface);
+    transition: color 0.2s ease, border-color 0.2s ease;
+  }
+
+  .lang-toggle:hover {
+    color: var(--color-text-primary);
+    border-color: var(--color-border-strong);
+  }
+</style>

@@ -1,0 +1,211 @@
+---
+import SectionHeader from './SectionHeader.astro';
+import type { Locale } from '../i18n';
+import { getTranslations } from '../i18n';
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const t = getTranslations(lang);
+const p = t.projects;
+---
+
+<section id="projects" class="section-bg-alt">
+  <div class="container">
+    <SectionHeader index="03" title={p.title} subtitle={p.subtitle} />
+
+    <div class="projects-grid">
+      {p.items.map((project, i) => (
+        <article
+          class:list={[
+            'project-card',
+            'card',
+            { 'project-card--static': !project.url && !project.repo },
+          ]}
+          data-animate
+          data-delay={String((i % 2) * 150)}
+        >
+          <div class="project-image-container">
+            {project.image ? (
+              <img
+                src={project.image}
+                alt={`${project.title} ${p.preview_alt_suffix}`}
+                width={project.imageWidth ?? 1200}
+                height={project.imageHeight ?? 630}
+                loading="lazy"
+                decoding="async"
+                class="project-image"
+              />
+            ) : (
+              <div class="project-cover" aria-hidden="true">
+                <span class="project-cover-title">{project.title}</span>
+              </div>
+            )}
+            <div class="project-number" aria-hidden="true">{String(i + 1).padStart(2, '0')}</div>
+          </div>
+
+          <div class="project-content">
+            <h3 class="project-title">{project.title}</h3>
+            <p class="project-desc">{project.description}</p>
+            <div class="project-tags">
+              {project.tags.map(tag => (
+                <span class="skill-pill">{tag}</span>
+              ))}
+            </div>
+
+            {(project.url || project.repo) && (
+              <div class="project-actions">
+                {project.url && (
+                  <a href={project.url} target="_blank" rel="noopener noreferrer" class="project-link">
+                    {p.view_live}
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <path d="M7 17 17 7M7 7h10v10"/>
+                    </svg>
+                  </a>
+                )}
+                {project.repo && (
+                  <a href={project.repo} target="_blank" rel="noopener noreferrer" class="project-link">
+                    {p.source_code}
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <path d="M7 17 17 7M7 7h10v10"/>
+                    </svg>
+                  </a>
+                )}
+              </div>
+            )}
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+  }
+
+  .project-card {
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+  }
+
+  .project-image-container {
+    position: relative;
+    height: 220px;
+    width: 100%;
+    overflow: hidden;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .project-image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+  }
+
+  .project-cover {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: flex-end;
+    padding: 1.5rem;
+    background: linear-gradient(135deg, var(--color-surface), #182236);
+  }
+
+  .project-cover-title {
+    font-family: var(--font-mono);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: var(--color-text-primary);
+    letter-spacing: 0.02em;
+  }
+
+  .project-card--static:hover {
+    transform: none;
+  }
+
+  .project-number {
+    position: absolute;
+    top: 1.25rem;
+    right: 1.25rem;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    color: var(--color-text-secondary);
+    background: rgba(11, 14, 20, 0.88);
+    padding: 0.25rem 0.6rem;
+    border-radius: 6px;
+    border: 1px solid var(--color-border-strong);
+    z-index: 2;
+  }
+
+  .project-content {
+    padding: 1.5rem 2rem 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    flex: 1;
+  }
+
+  .project-title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--color-text-primary);
+    margin: 0;
+    letter-spacing: -0.01em;
+  }
+
+  .project-desc {
+    color: var(--color-text-secondary);
+    font-size: 0.9375rem;
+    line-height: 1.6;
+    margin: 0;
+    flex: 1;
+  }
+
+  .project-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+  }
+
+  .project-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.25rem;
+    margin-top: 0.25rem;
+  }
+
+  .project-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    color: var(--color-accent-light);
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
+
+  .project-link:hover {
+    color: var(--color-text-primary);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  @media (max-width: 900px) {
+    .projects-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
