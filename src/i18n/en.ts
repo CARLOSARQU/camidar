@@ -132,6 +132,7 @@ export const en = {
         image: '/projects/academia-floow.png',
         imageWidth: 1890,
         imageHeight: 967,
+        url: 'https://academiafloow.com',
       },
       {
         title: 'Islas Flotantes de los Uros',
